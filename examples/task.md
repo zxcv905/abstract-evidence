@@ -1,0 +1,1 @@
+Create a single-page graphical abstract from the synthetic source. Show question, method, result and conclusion in reading order. Preserve the two raw counts and the stated uncertainty; do not add statistics. Deliver editable SVG, PDF and PNG at 240 x 135 mm and 300 DPI.

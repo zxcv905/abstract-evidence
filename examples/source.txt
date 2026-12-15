@@ -1,0 +1,5 @@
+SYNTHETIC INTERFACE EXAMPLE ONLY. No real experiment is described.
+Question: Whether a reusable carrier can keep an invented marker stable during a short transfer.
+Method: The invented protocol compares a carrier condition with a carrier-free condition under the same stated transfer time.
+Result: The source reports 8 retained marker units for the carrier condition and 5 for the carrier-free condition; these are invented raw counts, not effect sizes.
+Conclusion: Within this synthetic example, the carrier condition has the larger reported retained count; no mechanism, significance or general biological claim is established.

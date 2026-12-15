@@ -1,0 +1,4 @@
+# Host prerequisites; no runtime package installation
+# Python 3: pillow, fonttools, matplotlib
+# System tools: Poppler (pdfinfo, pdffonts, pdftotext, pdftoppm)
+# Optional: CairoSVG; otherwise use the included strict Matplotlib SVG adapter.
