@@ -8,7 +8,7 @@ def render(ir,out):
     c=ir['canvas'];p=ir['panels'];comp=ir['comparison'];rows=comp['items']
     W=960;H=W*c['height_mm']/c['width_mm']
     if H<450 or H>980:raise ValueError('comparison layout needs a landscape or square canvas, 0.98 to 2.13 width/height')
-    labels=[ir['title'],ir.get('takeaway',''),comp['unit'],'0123456789.']
+    labels=[ir['title'],ir.get('takeaway',''),comp['unit'],comp.get('interval_label',''),'0123456789.']
     labels.extend(t for a in p for t in [a['heading'],a['claim'],*a.get('bullets',[])])
     labels.extend(str(t) for a in rows for t in (a['value'],a['label']))
     family,font_path,font_info=_font(' '.join(labels),c.get('font_family','DejaVu Sans'),c.get('allow_font_fallback',True))
@@ -61,7 +61,9 @@ def render(ir,out):
         end=para(g,k+'-claim',body,x,y+34,w,68,18,slate)
         unit_y=end+21
         text(g,'result-unit',comp['unit'],x,unit_y,16,green,True,maxw=w)
-        nums=[r['value'] for r in rows]
+        if comp.get('interval_label'):
+            text(g,'interval-meaning',comp['interval_label'],x+w,unit_y,16,ink,True,'end',w*.55)
+        nums=[v for r in rows for v in [r['value'],*r.get('limits',[])]]
         low=min(0,*nums);high=max(0,*nums)
         if low==high:low,high=-1,1
         valcol=max(62,max(font.getlength(str(v))*.19+8 for v in nums))
@@ -80,6 +82,8 @@ def render(ir,out):
                 element(g,'circle',id=name,cx=z,cy=cy,r=5,fill=white,stroke=ink,stroke_width=2.5,data_evidence=r['evidence_id'])
             else:
                 element(g,'rect',id=name,x=min(z,stop),y=cy-bh/2,width=abs(stop-z),height=bh,fill='#a74928' if v<0 else green,data_evidence=r['evidence_id'])
+            import limits
+            limits.draw(element,g,name,r,px,cy,bh)
             text(g,name+'-value',str(v),x+w-1,cy+6,19,ink,True,'end',valcol)
     ET.ElementTree(root).write(out/'figure.svg',encoding='utf-8',xml_declaration=True)
     dump(out/'layout.json',dict(panel_boxes=boxes,panel_order=list(boxes),font=font_info,thumbnail_test=dict(width_px=480,minimum_text_px=min(sizes)*.5)))

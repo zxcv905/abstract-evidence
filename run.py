@@ -6,6 +6,9 @@ sys.dont_write_bytecode=True
 from lib.core import dump,read,sha,check,probe,load_case,contract_schema,contract_errors,index_inputs,inside,safe_svg,edit_svg
 from lib.graphics import export_svg
 
+from grounding import resolve
+import publication_extra as publication
+
 def skeleton(case): return {'case_id':case.get('case_id'),'parse':{'status':'ok','notes':[]},'case_status':'incomplete','artifact':{},'evidence':[],'verification':[],'change_log':[],'missing_information':[],'uncertainty':[],'errors':[]}
 def emit(result,case,ir):
     schema=contract_schema(case.get('output_contract')); props=schema.get('properties',{})
@@ -93,7 +96,8 @@ def run(args):
         result['verification']+=review_checks(ir,out,args.review)
     else:
         if not args.ir: raise ValueError('build requires native-Agent --ir')
-        ir=read(args.ir)
+        ir=resolve(read(args.ir),root,work)
+        settings=ir.pop('publication',{})
         if ir.get('case_id') is not None and ir['case_id']!=case.get('case_id'):raise ValueError('IR case mismatch')
         result['evidence']=ir.get('evidence',[]);result['sources']=ir.get('sources',[]);result['uncertainty']=ir.get('uncertainty',[]);result['verification']=audit(ir,root)
         from quality import precheck
@@ -107,6 +111,7 @@ def run(args):
             generated=edit_svg(ir,root,out); original=export_svg(out/'original.svg',out,stem='before',dpi=ir['canvas']['dpi'])
             result['verification']+=original['checks'];result['errors']+=original['errors']
         result['verification']+=generated.get('checks',[]);result['change_log']=generated.get('changes',[])
+        publication.decorate(ir,settings,out)
         exports=export_svg(out/'figure.svg',out,dpi=ir['canvas']['dpi']);result['verification']+=exports['checks'];result['errors']+=exports['errors']
         result['artifact']={'editable_source':'figure.svg','exports':exports['exports'],'preview':'figure.png' if 'figure.png' in exports['exports'] else None,'layout':'layout.json' if (out/'layout.json').is_file() else None,'edit_audit':'edit_audit.json' if (out/'edit_audit.json').is_file() else None}
         result['layout']='layout.json' if (out/'layout.json').is_file() else None

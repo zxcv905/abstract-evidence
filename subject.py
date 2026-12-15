@@ -36,6 +36,8 @@ def inspect_plan(ir,out):
         if norm(source_label)!=norm(r['label']):need(r.get('label_note'),'document abbreviated or translated label')
         need(has_unit(unit,ev[k]['quote']) or (r.get('unit_note','').strip() and ev[k]['source_id']==ev[comp['unit_id']]['source_id']),'cite row unit or document shared column unit')
     need([p['role'] for p in ir['panels']]==['question','method','result','conclusion'],'comparison needs question, method, result and conclusion in order')
+    import limits
+    limits.inspect(ir,ev,has_unit,norm,numbers)
     if ir['panels'][2].get('metric'):
         m=ir['panels'][2]['metric']
         need(norm(m['unit'])==norm(unit) and [float(v) for v in numbers(m['value'])]==[r['value'] for r in rows],'metric and bars disagree')
@@ -45,7 +47,8 @@ def inspect_svg(ir,nodes,out):
     c=ir['comparison'];values=c['items']
     left,right=(float(nodes['result-axis'].get(k)) for k in ('x1','x2'))
     zero=float(nodes['result-zero'].get('x1'))
-    lo,hi=min([0]+[r['value'] for r in values]),max([0]+[r['value'] for r in values])
+    ext=[0]+[v for r in values for v in [r['value'],*r.get('limits',[])]]
+    lo,hi=min(ext),max(ext)
     if lo==hi:lo,hi=-1,1
     per=(hi-lo)/(right-left)
     checks=[check('unit and zero axis',nodes['result-unit'].text==c['unit'] and nodes['result-origin'].text=='0' and
@@ -61,6 +64,9 @@ def inspect_svg(ir,nodes,out):
             ok=y>x and (math.isclose(x,zero) or math.isclose(y,zero)) and r['value']!=0
         correct=ok and math.isclose(v,r['value'],rel_tol=1e-7,abs_tol=1e-10) and nodes[k+'-value'].text==str(r['value']) and nodes[k+'-label'].text==r['label'] and bar.get('data-evidence')==r['evidence_id']
         checks.append(check('signed geometry and label '+k,correct))
+        import limits
+        limits.verify(nodes,k,r,left,lo,per)
         data.append(dict(**r,mark_id=k,recovered=v))
+    if c.get('interval_label'):need(nodes['interval-meaning'].text==c['interval_label'],'interval label missing')
     save(out/'comparison.json',dict(points=data,unit=c['unit'],baseline=0,zero_x=zero))
     return checks
