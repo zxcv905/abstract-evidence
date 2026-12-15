@@ -42,9 +42,9 @@ def audit(ir,root):
     for eid,e in ev.items():
         try:
             source=sources[e['source_id']]; path=inside(root,source['path']); loc=e['locator']
-            if 'line_start' not in loc: raise ValueError('This renderer validates physical text line locators; other evidence needs native review')
-            lines=path.read_text(encoding='utf-8-sig').splitlines(); a=loc['line_start']; b=loc.get('line_end',a); fragment='\n'.join(lines[a-1:b])
-            ok=' '.join(e['quote'].split()) in ' '.join(fragment.split()); checks.append(check('evidence '+eid,ok,{'locator':loc,'quote_matched':ok}))
+            from quality import cited
+            ok=cited(path,loc,e['quote'])
+            checks.append(check('evidence '+eid,ok,{'locator':loc,'quote_matched':ok}))
         except Exception as ex: checks.append(check('evidence '+eid,False,str(ex)))
     if ir['mode']=='abstract':
         checks.append(check('four required narrative panels',[p.get('role') for p in ir.get('panels',[])]==['question','method','result','conclusion']))
@@ -89,19 +89,23 @@ def run(args):
         result['sources']=index_inputs(case,root,work); result['parse']['status']='partial' if any(x['status']=='failed' for x in result['sources']) else 'ok'; result['missing_information'].append({'field':'abstract_ir','reason':'Native Agent must read sources and write evidence-linked IR'}); dump(out/'probe.json',probe());write_result(out,result,case,{});return 0
     if args.command=='verify':
         ir=read(out/'figure_ir.json'); result=read(out/'diagnostics.json'); result['verification']=[c for c in result['verification'] if c.get('stage')=='build']; result['verification']+=audit(ir,root)+structural(ir,out)
-        for n,m in manifest(out).items(): checks=check('artifact integrity '+n,(out/n).is_file() and sha(out/n)==m['sha256']); result['verification'].append(checks)
+        for n,m in read(out/'artifact_manifest.json').items(): checks=check('artifact integrity '+n,(out/n).is_file() and sha(out/n)==m['sha256']); result['verification'].append(checks)
         result['verification']+=review_checks(ir,out,args.review)
     else:
         if not args.ir: raise ValueError('build requires native-Agent --ir')
         ir=read(args.ir)
         if ir.get('case_id') is not None and ir['case_id']!=case.get('case_id'):raise ValueError('IR case mismatch')
         result['evidence']=ir.get('evidence',[]);result['sources']=ir.get('sources',[]);result['uncertainty']=ir.get('uncertainty',[]);result['verification']=audit(ir,root)
+        from quality import precheck
+        result['verification']+=precheck(5,ir,out)
         if any(c['result']=='fail' for c in result['verification']):result['case_status']='blocked';write_result(out,result,case,ir);return 2
+        if (out/'artifact_manifest.json').exists():raise ValueError('Preserve previous build and choose a new --out')
         dump(out/'figure_ir.json',ir);dump(work/'abstract_ir.json',ir)
         if ir['mode']=='abstract':
             from lib.abstract import render; generated=render(ir,out)
         else:
-            generated=edit_svg(ir,root,out); export_svg(out/'original.svg',out,stem='before',dpi=ir['canvas']['dpi'])
+            generated=edit_svg(ir,root,out); original=export_svg(out/'original.svg',out,stem='before',dpi=ir['canvas']['dpi'])
+            result['verification']+=original['checks'];result['errors']+=original['errors']
         result['verification']+=generated.get('checks',[]);result['change_log']=generated.get('changes',[])
         exports=export_svg(out/'figure.svg',out,dpi=ir['canvas']['dpi']);result['verification']+=exports['checks'];result['errors']+=exports['errors']
         result['artifact']={'editable_source':'figure.svg','exports':exports['exports'],'preview':'figure.png' if 'figure.png' in exports['exports'] else None,'layout':'layout.json' if (out/'layout.json').is_file() else None,'edit_audit':'edit_audit.json' if (out/'edit_audit.json').is_file() else None}
@@ -110,6 +114,8 @@ def run(args):
         dump(out/'export_report.json',exports);dump(out/'artifact_manifest.json',manifest(out))
         for c in result['verification']:c['stage']='build'
         result['verification']+=structural(ir,out)+review_checks(ir,out,args.review)
+    from quality import release_checks
+    result['verification']+=release_checks(5,args,ir,root,out,result)
     blocks=bool(result['missing_information']) or bool(result['errors']) or any(x.get('blocking',True) for x in result.get('uncertainty',[]))
     result['case_status']='complete' if not blocks and all(c['result']!='fail' for c in result['verification']) else 'incomplete';write_result(out,result,case,ir);return 0 if result['case_status']=='complete' else 1
 def main():

@@ -1,25 +1,148 @@
 {
-  "schema_version":"1.0",
-  "mode":"abstract",
-  "case_id":"synthetic-graphical-abstract-minimal",
-  "title":"Synthetic carrier transfer: source-bound graphical abstract",
-  "sources":[
-    {"id":"S1","path":"source.txt","sha256":"38ee2deef7650d846193a34fc1a34e0f80f1468038397b9a365715614362b91f"},
-    {"id":"T1","path":"task.md","sha256":"ef56d51744430df7a6564655ce8751a14f1f6aaf85fd4c15e01a799679956246"}
+  "schema_version": "1.0",
+  "mode": "abstract",
+  "case_id": "synthetic-graphical-abstract-minimal",
+  "title": "Marker retention during a synthetic transfer",
+  "sources": [
+    {
+      "id": "S1",
+      "path": "source.txt",
+      "sha256": "38ee2deef7650d846193a34fc1a34e0f80f1468038397b9a365715614362b91f"
+    },
+    {
+      "id": "T1",
+      "path": "task.md",
+      "sha256": "ef56d51744430df7a6564655ce8751a14f1f6aaf85fd4c15e01a799679956246"
+    }
   ],
-  "canvas":{"width_mm":240,"height_mm":135,"dpi":300,"language":"en","font_family":"DejaVu Sans","allow_font_fallback":true,"color_space":"RGB"},
-  "evidence":[
-    {"id":"E-Q","source_id":"S1","locator":{"line_start":2,"line_end":2},"quote":"Whether a reusable carrier can keep an invented marker stable during a short transfer.","claim":"The invented study question concerns marker retention during transfer.","basis":"explicit"},
-    {"id":"E-M","source_id":"S1","locator":{"line_start":3,"line_end":3},"quote":"compares a carrier condition with a carrier-free condition under the same stated transfer time.","claim":"The two stated conditions are compared at the same transfer time.","basis":"explicit"},
-    {"id":"E-R","source_id":"S1","locator":{"line_start":4,"line_end":4},"quote":"8 retained marker units for the carrier condition and 5 for the carrier-free condition","claim":"The raw reported counts are 8 and 5 marker units respectively.","basis":"explicit"},
-    {"id":"E-C","source_id":"S1","locator":{"line_start":5,"line_end":5},"quote":"the carrier condition has the larger reported retained count; no mechanism, significance or general biological claim is established.","claim":"The conclusion is limited to the larger reported count in this synthetic example.","basis":"explicit"}
+  "canvas": {
+    "width_mm": 240,
+    "height_mm": 135,
+    "dpi": 300,
+    "language": "en",
+    "font_family": "DejaVu Sans",
+    "allow_font_fallback": true,
+    "color_space": "RGB"
+  },
+  "evidence": [
+    {
+      "id": "E-Q",
+      "source_id": "S1",
+      "locator": {
+        "line_start": 2,
+        "line_end": 2
+      },
+      "quote": "Whether a reusable carrier can keep an invented marker stable during a short transfer.",
+      "claim": "The invented study question concerns marker retention during transfer.",
+      "basis": "explicit"
+    },
+    {
+      "id": "E-M",
+      "source_id": "S1",
+      "locator": {
+        "line_start": 3,
+        "line_end": 3
+      },
+      "quote": "compares a carrier condition with a carrier-free condition under the same stated transfer time.",
+      "claim": "The two stated conditions are compared at the same transfer time.",
+      "basis": "explicit"
+    },
+    {
+      "id": "E-R",
+      "source_id": "S1",
+      "locator": {
+        "line_start": 4,
+        "line_end": 4
+      },
+      "quote": "8 retained marker units for the carrier condition and 5 for the carrier-free condition",
+      "claim": "The raw reported counts are 8 and 5 marker units respectively.",
+      "basis": "explicit"
+    },
+    {
+      "id": "E-C",
+      "source_id": "S1",
+      "locator": {
+        "line_start": 5,
+        "line_end": 5
+      },
+      "quote": "the carrier condition has the larger reported retained count; no mechanism, significance or general biological claim is established.",
+      "claim": "The conclusion is limited to the larger reported count in this synthetic example.",
+      "basis": "explicit"
+    }
   ],
-  "panels":[
-    {"id":"panel-question","role":"question","heading":"Question","claim":"Can the carrier retain the marker during transfer?","evidence_ids":["E-Q"]},
-    {"id":"panel-method","role":"method","heading":"Method","claim":"Compare carrier and carrier-free conditions at the same stated time.","evidence_ids":["E-M"]},
-    {"id":"panel-result","role":"result","heading":"Core result","claim":"Reported retained counts:","metric":{"value":"8 vs 5","unit":"marker units","evidence_ids":["E-R"]},"evidence_ids":["E-R"]},
-    {"id":"panel-conclusion","role":"conclusion","heading":"Conclusion","claim":"Carrier count is higher in this synthetic example only.","evidence_ids":["E-C"]}
+  "panels": [
+    {
+      "id": "panel-question",
+      "role": "question",
+      "heading": "Question",
+      "claim": "Can the carrier retain the marker during transfer?",
+      "evidence_ids": [
+        "E-Q"
+      ]
+    },
+    {
+      "id": "panel-method",
+      "role": "method",
+      "heading": "Method",
+      "claim": "Compare carrier and carrier-free conditions at the same stated time.",
+      "evidence_ids": [
+        "E-M"
+      ]
+    },
+    {
+      "id": "panel-result",
+      "role": "result",
+      "heading": "Core result",
+      "claim": "Reported counts at the same transfer time.",
+      "metric": {
+        "value": "8 vs 5",
+        "unit": "marker units",
+        "evidence_ids": [
+          "E-R"
+        ]
+      },
+      "evidence_ids": [
+        "E-R"
+      ]
+    },
+    {
+      "id": "panel-conclusion",
+      "role": "conclusion",
+      "heading": "Conclusion",
+      "claim": "Carrier count is higher in this synthetic example only.",
+      "evidence_ids": [
+        "E-C"
+      ]
+    }
   ],
-  "takeaway":"Source-backed comparison; no mechanism or statistical significance is claimed.",
-  "uncertainty":[{"element_id":"panel-conclusion","kind":"scope","detail":"Only the invented source comparison is supported; no general mechanism or significance is known.","blocking":false,"evidence_ids":["E-C"]}]
+  "takeaway": "Synthetic observation only. No mechanism or statistical significance is claimed.",
+  "uncertainty": [
+    {
+      "element_id": "panel-conclusion",
+      "kind": "scope",
+      "detail": "Only the invented source comparison is supported; no general mechanism or significance is known.",
+      "blocking": false,
+      "evidence_ids": [
+        "E-C"
+      ]
+    }
+  ],
+  "comparison": {
+    "unit": "marker units",
+    "unit_id": "E-R",
+    "items": [
+      {
+        "label": "Carrier",
+        "value": 8,
+        "anchor": "8 retained marker units for the carrier condition",
+        "evidence_id": "E-R"
+      },
+      {
+        "label": "Carrier-free",
+        "value": 5,
+        "anchor": "5 for the carrier-free condition",
+        "evidence_id": "E-R"
+      }
+    ]
+  }
 }

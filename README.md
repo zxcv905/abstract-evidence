@@ -1,3 +1,10 @@
+# 图形摘要
+
+把研究问题、比较设计、原始结果和结论范围组织在一页。支持按 PDF 实际页码、文本行和 CSV/TSV 单元格核对引用。对相同单位的结果提供可编辑的零基线比较图。检查 comparison.json、缩略图及 PDF。缺乏原始数值、可比性或单位时保留定性图文，不推算结果。
+
+Use the generated /app/output/review_template.json as the complete list of fields and element IDs. Copy it to /app/work/review.json only after rendering. Preserve all four hashes including proof_sha256. Open the real PNG, thumbnail and PDF (pdf-view.png is its local raster when available). For edits open original XML, before PNG/PDF, edit audit and the delta. Compare each ID with actual evidence in trace.json and original materials.
+Record reviewer, review_method, semantic_review.status and one item per listed ID with concrete reason and source location. Only supported items can pass. Record visual_review, pdf_review and, for edits, before_review with status and specific observations arrays. Set coverage.status and coverage.detail against the requested outputs. Disclose uncertainty. A clean review uses supported for semantics and pass for checked views and coverage. Leave incomplete work unresolved. Never auto-sign. The first build deliberately awaits review. Run verify after inspection. A changed source, render, map or evidence file requires a fresh build, inspection and review. Use an empty output directory after archiving a prior build to work/revisions/.
+
 # Abstract-Evidence
 
 Offline graphical-abstract Skill. A native Agent writes evidence-linked IR; a deterministic renderer produces a four-panel, single-page graphical abstract. It checks physical text bounds, thumbnail font size, editable SVG structure, source hashes and export integrity. No rule-based script pretends to extract the science.

@@ -19,6 +19,9 @@ def wrap(text,width,size,font_path):
     return fixed
 
 def render(ir,out):
+    if ir.get('comparison'):
+        from .comparison import render as compare
+        return compare(ir,out)
     out=Path(out); canvas=ir['canvas']; W=float(canvas['width_mm'])*4; H=float(canvas['height_mm'])*4
     panels=ir['panels']; n=len(panels)
     all_text=ir.get('title','')+' '+ir.get('takeaway','')+' '+' '.join(p.get('heading','')+' '+p.get('claim','')+' '+' '.join(p.get('bullets',[])) for p in panels)

@@ -1,3 +1,11 @@
+# Method provenance for the current revision
+
+[K-Dense-AI/scientific-agent-skills / docs/skill-guides/scientific-slides.md](https://github.com/K-Dense-AI/scientific-agent-skills/blob/157fc7be3a4b6784821be0b58fa19d69b26990e0/docs/skill-guides/scientific-slides.md#L16-L35) at 157fc7be3a4b6784821be0b58fa19d69b26990e0, Git blob 47a242c2bfb32e723749676474bad6bd4ced13c5. No file-specific license relied upon. No text or template was incorporated.
+
+The emphasis on one main finding and a bounded interpretation informed the single-page hierarchy. Consulted for design only. No source files, fragments, prompts, assets or executable dependencies were imported from this repository. All new runtime logic was written locally. Runtime is offline.
+
+## Earlier submission history (claims below refer to the earlier version only)
+
 # Sources and implementation provenance
 
 - Competition task and supplied prompt documents are implementation requirements, not scientific evidence and not bundled here.
